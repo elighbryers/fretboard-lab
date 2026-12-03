@@ -409,6 +409,30 @@ button.round { width: 64px; height: 64px; border-radius: 50%; font-size: 30px; p
 .beat-dots i.one.pulse { background: var(--pink) }
 @keyframes pulse { from { transform: scale(1.35) } to { transform: scale(1) } }
 
+/* ---------- tuner (js/practice/tuner.js) ---------- */
+.tuner { display: grid; gap: 12px; max-width: 560px }
+.tn-preset { display: grid; gap: 4px; color: var(--muted); font-size: 14px }
+.tn-preset select { min-width: 0; width: 100%; color: var(--text) }
+.tn-strings button.heard { outline: 2px solid var(--lavender); outline-offset: -2px }
+.tn-tip { margin: 0 }
+.tn-meter { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 14px; text-align: center }
+.tn-meter svg { display: block; width: 100%; max-width: 340px; margin: 0 auto }
+.tn-ticks line { stroke: var(--muted); stroke-width: 1.5 }
+.tn-ticks text { fill: var(--muted); font: 10px system-ui, sans-serif; text-anchor: middle }
+.tn-band { fill: none; stroke: var(--good); stroke-width: 8; opacity: .45 }
+.tn-needle { stroke: var(--pink); stroke-width: 3; stroke-linecap: round; transform-origin: 100px 110px; transition: transform .12s ease-out }
+.tn-hub { fill: var(--pink) }
+.tn-read b { display: block; font-size: 56px; line-height: 1.05; color: var(--blue); font-variant-numeric: tabular-nums }
+.tn-read span { color: var(--muted); font-variant-numeric: tabular-nums }
+.tn-say { margin: 6px 0 0; font-weight: 600; min-height: 1.3em }
+.tn-meter.in-tune { border-color: var(--good); background: #12261C }
+.tn-meter.in-tune .tn-read b, .tn-meter.in-tune .tn-say { color: var(--good) }
+.tn-meter.in-tune .tn-needle, .tn-meter.in-tune .tn-hub { stroke: var(--good); fill: var(--good) }
+.tn-meter.in-tune .tn-band { opacity: 1 }
+.tn-meter.idle .tn-needle { opacity: .35 }
+.tn-meter.idle .tn-read b { color: var(--muted) }
+.tn-mic p { margin: 0 0 8px }
+
 /* ---------- timer ---------- */
 .routine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel);
   border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-top: 10px }

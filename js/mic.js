@@ -42,7 +42,7 @@ function close() {
   stream = null; analyser = null;
 }
 
-// Listen for steady notes. onNote({ midi, pc, cents }); onLevel(rms, freq) on every frame.
+// Listen for steady notes. onNote({ midi, pc, cents }); onLevel(rms, freq, clarity) on every frame (60 ms).
 // Returns stop(). onError(message) if the browser or the person says no.
 export function listenNotes(onNote, { onLevel, onError, onChord } = {}) {
   let stopped = false, timer = null;
@@ -55,7 +55,7 @@ export function listenNotes(onNote, { onLevel, onError, onChord } = {}) {
       if (stopped) return;
       a.getFloatTimeDomainData(buf);
       const r = yin(buf, sr);
-      onLevel?.(r.rms, r.freq);
+      onLevel?.(r.rms, r.freq, r.clarity);
       const n = r.clarity > 0.8 ? st.push(r.freq) : st.push(0);
       if (n) onNote(n);
       if (onChord && polyOn()) {

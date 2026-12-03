@@ -84,3 +84,35 @@ export function chroma(mags, sr, fftSize) {
 }
 // The strongest pitch classes (above a share of the loudest).
 export const loudestPcs = (ch, share = 0.45) => ch.map((v, pc) => [v, pc]).filter(([v]) => v >= share).sort((a, b) => b[0] - a[0]).map(([, pc]) => pc);
+
+/* ---------- tuner (js/practice/tuner.js) ---------- */
+// Cents from a frequency to a MIDI note: positive = sharp, negative = flat.
+export const centsOff = (freq, midi) => 1200 * Math.log2(freq / (440 * 2 ** ((midi - 69) / 12)));
+// Cents folded into one octave (-600..600): a string heard an octave up still reads as that string.
+export const foldOctave = cents => cents - 1200 * Math.round(cents / 1200);
+// The string a frequency is closest to (in cents): { index, midi, cents }. More than a semitone
+// from every string usually means the pitch was heard an octave off (a strong 2nd harmonic on a
+// low bass string), so the octaves are folded away then. A string tuned further off than that
+// can be tapped in the tuner to tune to it alone.
+export function nearestString(freq, midis) {
+  let best = null;
+  midis.forEach((midi, index) => {
+    const cents = centsOff(freq, midi);
+    if (!best || Math.abs(cents) < Math.abs(best.cents)) best = { index, midi, cents };
+  });
+  if (best && Math.abs(best.cents) > 100) {
+    midis.forEach((midi, index) => {
+      const cents = foldOctave(centsOff(freq, midi));
+      if (Math.abs(cents) < Math.abs(best.cents)) best = { index, midi, cents };
+    });
+  }
+  return best;
+}
+// The middle of a short run of readings, so one jumpy frame doesn't move the needle.
+export function median(list) {
+  const s = list.slice().sort((a, b) => a - b), m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+// In tune within ±5 cents (about what the ear notices on a held note).
+export const IN_TUNE_CENTS = 5;
+export const inTune = cents => Math.abs(cents) <= IN_TUNE_CENTS;

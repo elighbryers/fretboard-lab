@@ -37,6 +37,24 @@ export const INSTRUMENT_DEFS = {
   drums: { id: 'drums', kind: 'kit' }
 };
 
+// Tuner presets (js/practice/tuner.js), strings low to high as MIDI notes with their names.
+// Flat tunings are named with flats (Eb, not D#), as players say them.
+const preset = (name, notes) => ({ name, strings: notes.map(([note, midi]) => ({ note, midi })) });
+export const TUNER_PRESETS = {
+  guitar: {
+    standard: preset('Standard (E A D G B E)', [['E', 40], ['A', 45], ['D', 50], ['G', 55], ['B', 59], ['E', 64]]),
+    dropD: preset('Drop D (D A D G B E)', [['D', 38], ['A', 45], ['D', 50], ['G', 55], ['B', 59], ['E', 64]]),
+    halfDown: preset('Half-step down (Eb Ab Db Gb Bb Eb)', [['Eb', 39], ['Ab', 44], ['Db', 49], ['Gb', 54], ['Bb', 58], ['Eb', 63]]),
+    openG: preset('Open G (D G D G B D)', [['D', 38], ['G', 43], ['D', 50], ['G', 55], ['B', 59], ['D', 62]]),
+    dadgad: preset('DADGAD', [['D', 38], ['A', 45], ['D', 50], ['G', 55], ['A', 57], ['D', 62]])
+  },
+  bass: {
+    standard: preset('4-string (E A D G)', [['E', 28], ['A', 33], ['D', 38], ['G', 43]]),
+    five: preset('5-string (B E A D G)', [['B', 23], ['E', 28], ['A', 33], ['D', 38], ['G', 43]]),
+    dropD: preset('Drop D (D A D G)', [['D', 26], ['A', 33], ['D', 38], ['G', 43]])
+  }
+};
+
 export const instrumentDef = id => INSTRUMENT_DEFS[id] || INSTRUMENT_DEFS.guitar;
 
 // The tuning an instrument's neck uses (fretted instruments only; others fall back to guitar).

@@ -52,8 +52,9 @@ js/path.js            which levels and lessons are open; what's next
 js/placement.js       the placement quiz (#learn?placement=1)
 js/tabs/learn.js      Learn (home): review card, path map, and the player at #learn?lesson=<id>
 js/tabs/fretboard.js  free-play fretboard: picker, More options, saved setups
-js/tabs/practice.js   Practice home: five cards, routes #practice?tool=<id>
+js/tabs/practice.js   Practice home: a card per tool, routes #practice?tool=<id>
 js/practice/metronome.js   tempo, time signature, subdivisions, tap tempo
+js/practice/tuner.js       tuner: note, cents needle, green within ±5 cents; guitar/bass presets (TUNER_PRESETS in instruments.js), hidden on drums
 js/practice/timer.js       routines of timed blocks (+ the bar shown while one runs)
 js/practice/drills.js      Note finder, Hear it find it, Interval trainer
 js/practice/playalong.js   tab library and scrolling tab player

@@ -13,7 +13,7 @@ const port = 8700 + Math.floor(Math.random() * 200);
 const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: root, stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 700));
 
-const COMMON = ['#learn', '#fretboard', '#practice', '#practice?tool=metronome', '#practice?tool=timer', '#practice?tool=drills',
+const COMMON = ['#learn', '#fretboard', '#practice', '#practice?tool=metronome', '#practice?tool=tuner', '#practice?tool=timer', '#practice?tool=drills',
   '#practice?tool=rhythm', '#practice?tool=playalong', '#practice?tool=log', '#progress', '#ear', '#learn?review=1', '#learn?placement=1'];
 const ROUTES = {
   guitar: ['#learn?lesson=l1-1', '#practice?tool=playalong&tab=ode-to-joy'],

@@ -1,6 +1,8 @@
-// Practice tab: six cards (Metronome, Timer, Drills, Rhythm, Play-along, Log). Each
-// tool lives in js/practice/ and opens at #practice?tool=<id>.
+// Practice tab: a card per tool (Metronome, Tuner, Timer, Drills, Rhythm, Play-along, Log). Each
+// tool lives in js/practice/ and opens at #practice?tool=<id>; a tool with available() can hide itself
+// (the tuner on drums).
 import metronomeTool from '../practice/metronome.js';
+import tunerTool from '../practice/tuner.js';
 import timerTool from '../practice/timer.js';
 import drillsTool from '../practice/drills.js';
 import rhythmTool from '../practice/rhythm.js';
@@ -11,10 +13,10 @@ import { planLine, wirePlanLine } from '../plan.js';
 import { go } from '../router.js';
 import { registeredList } from '../registry.js';
 
-// Tool: { id, title, blurb, icon, mount(el, params) -> cleanup }
-const BASE = [metronomeTool, timerTool, drillsTool, rhythmTool, playalongTool, logTool];
+// Tool: { id, title, blurb, icon, available?(), mount(el, params) -> cleanup }
+const BASE = [metronomeTool, tunerTool, timerTool, drillsTool, rhythmTool, playalongTool, logTool];
 // An instrument can replace a tool (bass play-along) or add one; looked up on each visit.
-const tools = () => { const extra = registeredList('tools'); return [...BASE.map(t => extra.find(x => x.id === t.id) || t), ...extra.filter(x => !BASE.some(t => t.id === x.id))]; };
+const tools = () => { const extra = registeredList('tools'); return [...BASE.map(t => extra.find(x => x.id === t.id) || t), ...extra.filter(x => !BASE.some(t => t.id === x.id))].filter(t => !t.available || t.available()); };
 let el, cleanup = null;
 
 function home() {
