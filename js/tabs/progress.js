@@ -68,6 +68,7 @@ export default {
         ${hasSoundChoice(getInstrument()) ? `<div class="row">${soundPickerHTML(getInstrument())}</div><p class="muted small">Recorded sounds download only when picked (under 1 MB each) and then work offline. Each instrument remembers its own.</p>` : ''}
         ${micSettingsHTML()}
         ${midiSettingsHTML()}
+        ${registeredList('settings').map(x => x.html()).join('')}
       </section>
       <section class="p-card" id="p-about"><h3>About</h3>
         <p class="small">Fretboard Lab is built with: <b>ts-fsrs</b> (MIT), <b>abcjs</b> (MIT) for notation and <b>smplr</b> (MIT) for the piano sampler.
@@ -109,6 +110,7 @@ export default {
     paintSoundStatus(getInstrument());
     wireMicSettings(el);
     wireMidiSettings(el);
+    registeredList('settings').forEach(x => x.wire(el));
     $('#p-export').onclick = () => this.exportNow();
     this.exportNow = () => {
       setSetting('lastExport', Date.now());  // first, so the file carries its own export date

@@ -1,14 +1,17 @@
 // The Kit tab (replaces the Fretboard tab when Drums is the instrument; docs/research-drums.md D1):
 // a kit to tap (pads with limb labels, keyboard keys, e-kit MIDI), and a step grid linked to drum
 // notation with a moving playhead and a legend. Grooves from the groove player are presets.
-import { KIT, LIMBS, piece, fromGM, fromKey, fromPatterns } from './kit.js';
+// #fretboard?map=1 opens "Map my kit" (js/drums/mapkit.js) in place of the kit.
+import { KIT, LIMBS, piece, fromKey, fromPatterns } from './kit.js';
+import { pieceOfNote, stemStyle, stemsHTML, wireStems, onStemsChange } from './prefs.js';
+import { mountMapKit } from './mapkit.js';
 import { grooveAbcMap, LEGEND } from './notation.js';
 import { hit } from '../drumkit.js';
 import { STYLES } from '../groove.js';
 import { metronome, now } from '../audio.js';
 import { rhythmGrid } from '../rhythm-grid.js';
 import { renderAbc } from '../notation.js';
-import { midiOn, listenMidi } from '../midi.js';
+import { midiOn, listenMidi, midiSupported } from '../midi.js';
 import { getFretboardPrefs, updateFretboardPrefs } from '../storage.js';
 import { esc } from '../ui.js';
 import { soundPickerHTML, paintSoundStatus } from '../sound-library.js';
@@ -16,7 +19,7 @@ import { soundPickerHTML, paintSoundStatus } from '../sound-library.js';
 // Pads laid out roughly like a kit seen from the stool.
 const LAYOUT = [['crash', 'ride'], ['hat', 'ohat', 'tom1', 'tom2'], ['snare', 'tom3'], ['phat', 'kick']];
 const ROWS = ['crash', 'ride', 'hat', 'ohat', 'tom1', 'tom2', 'snare', 'tom3', 'kick', 'phat'];
-let el, grid, off = null, midiStop = null, keyOff = null, st;
+let el, grid, off = null, midiStop = null, keyOff = null, st, mapOff = null;
 const $ = s => el.querySelector(s);
 
 export function flashPad(root, id) { const p = root.querySelector(`[data-pad="${id}"]`); if (p) { p.classList.remove('flash'); void p.offsetWidth; p.classList.add('flash'); } }
@@ -29,7 +32,7 @@ export function wirePads(root, onHit) {
   root.addEventListener('pointerdown', down);
   const key = e => { if (e.repeat || e.target.closest('input,select,textarea') || !root.isConnected || root.offsetParent === null) return; const id = fromKey(e.key); if (!id) return; e.preventDefault(); hit(id); flashPad(root, id); onHit?.(id, e); };
   document.addEventListener('keydown', key);
-  const stopMidi = midiOn() ? listenMidi({ onNote: (n, v, t) => { const id = fromGM(n); if (!id) return; hit(id, undefined, 0.4 + v); flashPad(root, id); onHit?.(id, { midiTime: t }); } }) : () => {};
+  const stopMidi = midiOn() ? listenMidi({ onNote: (n, v, t) => { const id = pieceOfNote(n); if (!id) return; hit(id, undefined, 0.4 + v); flashPad(root, id); onHit?.(id, { midiTime: t }); } }) : () => {};
   return () => { root.removeEventListener('pointerdown', down); document.removeEventListener('keydown', key); stopMidi(); };
 }
 
@@ -40,7 +43,7 @@ function drawGrid() {
   drawStaff();
 }
 let staffIndex = [];
-function drawStaff() { const m = grooveAbcMap(st.groove); staffIndex = m.index; renderAbc($('#dk-staff'), m.abc, { abcjs: { add_classes: true } }); }
+function drawStaff() { const m = grooveAbcMap(st.groove, { stems: stemStyle() }); staffIndex = m.index; renderAbc($('#dk-staff'), m.abc, { abcjs: { add_classes: true } }); }
 const save = () => updateFretboardPrefs({ drumsLast: st });
 function light(step) {
   grid.light(step);
@@ -72,24 +75,27 @@ export default {
     el = section;
     st = { style: 'rock8', bpm: 80, click: false, left: false, ...(getFretboardPrefs().drumsLast || {}) };
     if (!st.groove) st.groove = fromPatterns(STYLES[st.style].parts, { beats: STYLES[st.style].beats, sub: STYLES[st.style].grid });
-    el.innerHTML = `
+    el.innerHTML = `<div id="dk-main">
       <h2>Kit</h2>
       <div class="seg" id="dk-mode" role="group" aria-label="View"><button data-m="kit">Kit</button><button data-m="grid">Grid and notation</button></div>
       <div id="dk-kit"><p class="muted small">Tap a drum to hear it. Letters show the keyboard keys; an e-drum kit works too (Progress → Settings → MIDI).
         The tag on each pad is the limb that usually plays it: R right hand, L left hand, RF right foot, LF left foot.</p>
         ${padsHTML(st.left)}<label class="check"><input type="checkbox" id="dk-left"${st.left ? ' checked' : ''}> Left-handed kit (mirrored)</label>
-        <div class="row">${soundPickerHTML('drums')}</div></div>
+        <div class="row">${soundPickerHTML('drums')}</div>
+        ${midiSupported() ? '<p class="small"><a href="#fretboard?map=1">Map my e-drum kit</a>: if your kit\'s pads play the wrong drums here, teach the app which note each one sends.</p>' : ''}</div>
       <div id="dk-gridview" hidden>
         <div class="row"><label>Start from<select id="dk-style">${Object.entries(STYLES).map(([k, v]) => `<option value="${k}"${k === st.style ? ' selected' : ''}>${esc(v.name)}</option>`).join('')}</select></label>
           <button id="dk-clear">Clear</button></div>
         <div id="dk-grid"></div>
         <div class="staff-box" id="dk-staff"></div>
         <details class="legend-box"><summary>Drum staff legend</summary><ul>${LEGEND.map(l => `<li><b>${esc(l.name)}</b>: ${esc(l.where)}</li>`).join('')}</ul>
-          <p class="muted small">Cymbals use x noteheads. Hands and feet share one staff; here every stem points up.</p></details>
+          <p class="muted small">Cymbals use x noteheads. Hands and feet share one staff. With "All stems up" every stem points up (the
+            modern way); "Hands up, feet down" points the kick and hi-hat foot stems down (the traditional way). Drummers read both.</p></details>
+        ${stemsHTML('dk-stems')}
         <div class="tempo"><button class="icon" id="dk-slower" aria-label="Slower">−</button><output><b id="dk-bpm">${st.bpm}</b> bpm</output><button class="icon" id="dk-faster" aria-label="Faster">+</button></div>
         <label class="check"><input type="checkbox" id="dk-click"${st.click ? ' checked' : ''}> Click</label>
         <div class="row"><button class="primary big" id="dk-go">▶ Play loop</button></div>
-      </div>`;
+      </div></div><div id="dk-map" hidden></div>`;
     const setMode = m => { el.querySelectorAll('#dk-mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); $('#dk-kit').hidden = m !== 'kit'; $('#dk-gridview').hidden = m !== 'grid'; st.mode = m; save(); if (m === 'grid' && !grid) drawGrid(); };
     $('#dk-mode').onclick = e => { const b = e.target.closest('button'); if (b) setMode(b.dataset.m); };
     keyOff = wirePads($('#dk-kit'));
@@ -102,7 +108,18 @@ export default {
     $('#dk-go').onclick = play;
     setMode(st.mode || 'kit');
     paintSoundStatus('drums');
+    wireStems(el, 'dk-stems');
+    onStemsChange(() => { if (grid) drawStaff(); });
   },
-  show() {},
-  hide() { if (off) play(); }
+  show(params) {
+    const map = params?.get('map') === '1';
+    $('#dk-main').hidden = map; $('#dk-map').hidden = !map;
+    mapOff?.(); mapOff = null;
+    if (map) {
+      if (off) play();
+      keyOff?.(); keyOff = null;   // the map screen reads the kit itself
+      mapOff = mountMapKit($('#dk-map'));
+    } else if (!keyOff) keyOff = wirePads($('#dk-kit'));
+  },
+  hide() { if (off) play(); mapOff?.(); mapOff = null; }
 };

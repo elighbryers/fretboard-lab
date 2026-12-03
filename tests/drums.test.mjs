@@ -49,3 +49,33 @@ test('drills: rhythms, stickings, internal time', async () => {
   assert.equal(D.fadeVolume(0), 1); assert.equal(D.fadeVolume(6), 0);
   assert.equal(D.ladderNext(80, true), 84); assert.equal(D.ladderNext(80, false), 76);
 });
+
+test('notation stems: all up by default; "split" puts hands up and feet down, same note numbers', () => {
+  const g = K.fromPatterns({ hat: 'x.x.x.x.x.x.x.x.', snare: '....x.......x...', kick: 'x......xx.......', phat: '..............x.' });
+  const up = N.grooveAbcMap(g), split = N.grooveAbcMap(g, { stems: 'split' });
+  assert.doesNotMatch(up.abc, /V:|stem=/, 'default is one voice');
+  assert.deepEqual(split.index, up.index, 'the playhead finds the same note numbers');
+  assert.match(split.abc, /%%score \(1 2\)/);
+  assert.match(split.abc, /V:1 clef=perc stem=up/); assert.match(split.abc, /V:2 clef=perc stem=down/);
+  const v1 = split.abc.split('\n').filter(l => l.startsWith('[V:1]')).join(' '), v2 = split.abc.split('\n').filter(l => l.startsWith('[V:2]')).join(' ');
+  assert.ok(!/F|D/.test(v1.replace(/\[V:1\]/g, '')), 'no kick or hi-hat foot in the hands voice');
+  assert.ok(!/[gc]/.test(v2.replace(/\[V:2\]|style=x/g, '')), 'no hands in the feet voice');
+  assert.match(v2, /!style=x!D/, 'hi-hat foot is in the feet voice');
+  // both voices fill every bar with the same lengths: same count of bar lines, and each bar adds up
+  assert.equal((v1.match(/\|/g) || []).length, (v2.match(/\|/g) || []).length);
+  const tri = N.grooveAbcMap({ beats: 4, sub: 3, bars: 1, hits: { ride: [0, 3], kick: [0, 6] } }, { stems: 'split' });
+  assert.equal((tri.abc.match(/\(3/g) || []).length, 8, 'triplet groups in both voices');
+});
+
+test('kit map: your notes first, then General MIDI; a note belongs to one drum', () => {
+  let m = K.assignNote(null, 60, 'snare');
+  m = K.assignNote(m, 61, 'snare');
+  m = K.assignNote(m, 36, 'tom3');                 // this kit sends 36 from the floor tom
+  assert.equal(K.fromNote(60, m), 'snare');
+  assert.equal(K.fromNote(36, m), 'tom3');
+  assert.equal(K.fromNote(42, m), 'hat', 'unmapped notes fall back to General MIDI');
+  assert.equal(K.fromNote(36, null), 'kick');
+  assert.equal(K.fromNote(70, { 70: 'cowbell' }), null, 'an unknown drum id is ignored');
+  assert.deepEqual(K.notesOf(m, 'snare'), [60, 61]);
+  assert.deepEqual(K.notesOf(K.assignNote(m, 60, 'kick'), 'snare'), [61], 'moving a note');
+});

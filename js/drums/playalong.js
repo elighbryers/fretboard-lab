@@ -5,6 +5,7 @@
 // or an e-kit (timing never blocks). Tap a bar in the chart to loop it.
 import { SONGS, findSong, barGroove, songGroove } from './songs.js';
 import { grooveAbcMap } from './notation.js';
+import { stemStyle } from './prefs.js';
 import { piece } from './kit.js';
 import { hit } from '../drumkit.js';
 import { pad } from '../groove.js';
@@ -30,7 +31,7 @@ function player(el, song) {
   const prefs = { appDrums: true, backing: true, score: false, ...(getPracticePrefs().drumSong || {}) };
   const save = () => updatePracticePrefs({ drumSong: prefs });
   let bpm = song.bpm, loop = null, running = false, timers = [], off = null, taps = [], expected = [], detachPads = null, startedAt = 0, bar = 0;
-  const per = song.beats * song.sub, whole = songGroove(song), map = grooveAbcMap(whole);
+  const per = song.beats * song.sub, whole = songGroove(song), map = grooveAbcMap(whole, { stems: stemStyle() });
   el.innerHTML = `<div class="pa drum-pa">
     <div class="pa-head"><b>${esc(song.title)}</b><span class="pill ${song.difficulty}">${song.difficulty}</span><small class="muted">${esc(song.source)}</small></div>
     <div class="form-bar" id="dp-form">${song.bars.map((b, i) => `<button class="fb-bar${b.fill ? ' fill' : ''}" data-bar="${i}" aria-label="Bar ${i + 1}${b.section ? ', ' + b.section : ''}${b.fill ? ', fill' : ''}"><small>${esc(b.section || '')}</small><b>${i + 1}</b><i>${esc(song.chords[i])}</i></button>`).join('')}</div>

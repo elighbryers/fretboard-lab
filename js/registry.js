@@ -12,6 +12,7 @@
 //   progress        extra Progress sections: { html(), paint(el) }
 //   review          extra review rounds: { askable(id), round(ui, id) }
 //   placement       extra placement questions
+//   settings        extra Progress → Settings blocks: [{ html(), wire(root) }] (drum notation stems, kit map)
 //
 // Nothing here imports app code, so any module may import it.
 const parts = {};

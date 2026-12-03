@@ -7,6 +7,7 @@ import { scoredRun } from './player.js';
 import { scoreHits, DRUM_WINDOWS } from './score.js';
 import { level, windowSeg } from './player.js';
 import { grooveAbcMap } from './notation.js';
+import { stemStyle } from './prefs.js';
 import { renderAbc } from '../notation.js';
 import { rhythmGrid, countOf } from '../rhythm-grid.js';
 import { context, now, click } from '../audio.js';
@@ -31,7 +32,7 @@ function readDrill(el, { byEar = false } = {}) {
     el.innerHTML = `<p class="prompt">${byEar ? 'Listen to the rhythm (▶ Hear it), then tap it back on the snare.' : `Read it, then tap it on the snare: <b>${esc(r.name)}</b>.`}</p>
       ${byEar ? '' : '<div class="staff-box" id="dd-staff"></div>'}<div id="dd-run"></div>
       <div class="row"><button id="dd-next">Next rhythm →</button><span class="muted small">Round ${n}</span></div>`;
-    if (!byEar) renderAbc(el.querySelector('#dd-staff'), grooveAbcMap(g).abc);
+    if (!byEar) renderAbc(el.querySelector('#dd-staff'), grooveAbcMap(g, { stems: stemStyle() }).abc);
     stop = scoredRun(el.querySelector('#dd-run'), { groove: g, bpm: r.sub === 3 ? 70 : 80, bars: 2, samePiece: false, showGrid: !byEar, drill: byEar ? 'drum-ear' : 'drum-read',
       onDone: res => {
         const ok = res.played >= res.total * 0.8 && res.extra <= 1;

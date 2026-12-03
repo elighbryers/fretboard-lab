@@ -178,6 +178,8 @@ js/piano/              keyboard view and Keyboard tab, sampler (Salamander, soun
                        drawbar organ (sound.js), drills, tempo trainer,
                        pieces and the four-view play-along, lessons/ (6 levels), review, progress, ear page
 js/drums/              Kit tab (pads, grid, notation), scoring, drills, songs and play-along, lessons/, review
+                       prefs.js: stem style ("all up" default or hands up / feet down) and the e-kit map;
+                       mapkit.js: "Map my kit" at #fretboard?map=1 (MIDI note -> drum, falls back to General MIDI)
 ```
 
 Lessons for every instrument use the same lesson shape and player. Positions are each

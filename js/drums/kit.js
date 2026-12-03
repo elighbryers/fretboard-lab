@@ -18,6 +18,11 @@ export const piece = id => KIT.find(p => p.id === id);
 export const LIMBS = { R: 'Right hand', L: 'Left hand', RF: 'Right foot', LF: 'Left foot' };
 // A General MIDI drum note -> piece id (e-kits send these on channel 10).
 export const fromGM = note => KIT.find(p => p.gm.includes(note))?.id || null;
+// An e-kit note -> piece id: the player's own map first ("Map my kit": { [note]: pieceId }), then General MIDI.
+export const fromNote = (note, map) => (map && map[note] && piece(map[note]) ? map[note] : fromGM(note));
+// Map building: a note belongs to one piece (hitting it again for another piece moves it).
+export const assignNote = (map, note, id) => ({ ...(map || {}), [note]: id });
+export const notesOf = (map, id) => Object.entries(map || {}).filter(([, p]) => p === id).map(([n]) => +n).sort((a, b) => a - b);
 // Keyboard: F/J = hands, Space = kick (research-drums.md F2), plus a few more.
 export const fromKey = key => KIT.find(p => p.key === key.toLowerCase())?.id || null;
 

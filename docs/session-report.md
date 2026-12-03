@@ -117,3 +117,37 @@ Raw downloads are in `~/sound-samples/` (`shinyguitar/`, `fsbs-clean-guitar/`, `
 
 **Tests added**: the picker lists the three new choices on piano only; drawbar footages land on the right harmonics
 at the right levels. Smoke test clean on every instrument, both orientations.
+
+---
+
+## Part 4: Drum extras — done
+
+**Drum notation stems**
+- New choice **"All stems up"** (the default, unchanged) or **"Hands up, feet down"**: hands and cymbals stem up, kick
+  and hi-hat foot stem down, as two voices on one staff (how most method books print it). It's a switch under the
+  staff on Kit → Grid and notation, and also under Progress → Settings → Drums. It applies everywhere drum notation
+  appears: the Kit grid, the drum play-along and the reading drill. It's saved as `settings.drumStems`.
+- With "All stems up" the notation is byte-for-byte what it was before (I compared both versions on four grooves:
+  rock, triplets, 6/8 and a four-bar groove with hi-hat foot).
+- **Choice:** both voices break each beat at the same points, so the moving playhead still finds the right note and
+  now lights the hands and feet notes together. The price is that the hands voice sometimes shows an extra short
+  rest where only the kick plays (e.g. a 16th rest plus a dotted-8th rest instead of one 8th rest). The feet voice's
+  rests are hidden, as is usual in drum notation.
+
+**Map my kit** (`#fretboard?map=1`)
+- Reached from a link on the Kit tab ("Map my e-drum kit") and from Settings → Drums. The link only appears where
+  the browser has MIDI (not Safari or iPhone). Opening the address there explains why and keeps Start disabled.
+- Tap Start; each of the 11 drums lights up in turn ("Hit the snare"). Hit it on the kit and it shows "Heard note
+  38 ✓". Every note heard counts, so a pad with head and rim zones gets both. After 1.5 s of quiet it moves to the
+  next drum on its own. Back and Skip/Next are there too, and the list below shows each drum's notes ("your kit:
+  note 38, 40" or "standard: note 38, 40").
+- **Save my map** stores it (`settings.kitMap`, note → drum). **Use the standard map** goes back to General MIDI.
+- Every place drums listen to MIDI (Kit pads, lessons, drills, play-along: they all go through one function) now
+  uses your map first, and General MIDI for any note you didn't map. So a kit that's only partly mapped still works.
+- **Choice:** saving a map also switches on "Use a MIDI keyboard or e-drum kit" if it was off (mapping a kit means
+  you want to use it). The save message says so.
+
+**Tests**: unit tests for both stem styles (same note numbers, hands and feet in the right voices, triplets) and the
+kit map (your notes first, General MIDI fallback, moving a note). In the browser, a fake e-kit was injected in place
+of Web MIDI: it mapped crash → 77 and ride → 80 + 81 (two zones), saved, and back on the Kit tab notes 80, 77 and 36
+played ride, crash and kick. The playhead lit notes in both stem styles. The map screen is in the smoke test.

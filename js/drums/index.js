@@ -15,6 +15,15 @@ import './routines.js';
 import { useSamples } from '../drumkit.js';
 import { wireSound, kitVoice } from '../sound-library.js';
 wireSound('drums', { apply: set => useSamples(set ? kitVoice(set) : null) });
+// Progress → Settings: the drum staff's stem style and the e-kit map.
+import { stemsHTML, wireStems } from './prefs.js';
+import { midiSupported } from '../midi.js';
+register('settings', [{
+  html: () => `<fieldset class="drum-settings"><legend>Drums</legend>${stemsHTML('set-stems')}
+    <p class="muted small">"All stems up" is the modern way and the default; "Hands up, feet down" points the kick and hi-hat foot stems down, the traditional way.</p>
+    ${midiSupported() ? '<p class="small"><a href="#fretboard?map=1">Map my e-drum kit</a>: teach the app which MIDI note each pad sends.</p>' : ''}</fieldset>`,
+  wire: root => wireStems(root, 'set-stems')
+}]);
 import drumPlayalong from './playalong.js';
 register('tools', [drumPlayalong]);
 import { PadBoard, padIndex } from './board.js';

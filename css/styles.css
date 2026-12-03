@@ -695,7 +695,7 @@ button.small { padding: 6px 10px; font-size: 13px; min-height: 36px }
 .mic-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pink); animation: pulse 1s infinite alternate }
 .mic-level { flex: 1; height: 8px; background: var(--panel); border-radius: 4px; overflow: hidden }
 .mic-level i { display: block; height: 100%; width: 0; background: var(--blue) }
-.mic-settings, .midi-settings { border: 1px solid var(--line); border-radius: 10px; margin-top: 12px }
+.mic-settings, .midi-settings, .drum-settings { border: 1px solid var(--line); border-radius: 10px; margin-top: 12px }
 .small { font-size: 13px }
 
 /* ---------- bass drills ---------- */
@@ -900,3 +900,14 @@ button.small { padding: 6px 10px; font-size: 13px; min-height: 36px }
 .st-row { display: grid; grid-template-columns: repeat(16, minmax(18px, 1fr)); gap: 3px; overflow-x: auto }
 .st-cell { display: grid; place-items: center; padding: 4px 0; border-radius: 6px; font-size: 11px; border: 1px solid var(--line) }
 .st-cell small { font-size: 10px } .st-cell.ok { background: var(--blue-tint); border-color: var(--blue) } .st-cell.rush { border-color: var(--bad); color: var(--bad-text) } .st-cell.drag { border-color: var(--deg-fifth) } .st-cell.none { color: var(--muted) }
+
+/* ---------- drums: Map my kit (js/drums/mapkit.js) ---------- */
+.mapkit { display: grid; gap: 10px; max-width: 620px }
+.mapkit p { margin: 0 }
+.km-now { display: grid; gap: 4px; text-align: center; background: var(--blue-tint); border: 1px solid var(--blue); border-radius: 14px; padding: 14px }
+.km-now b { font-size: 26px; color: var(--blue) }
+.km-list { margin: 0; padding-left: 22px; display: grid; gap: 4px }
+.km-list li { padding: 4px 6px; border-radius: 8px }
+.km-list li.on { background: var(--panel2); outline: 1px solid var(--blue) }
+.km-list .limb { font-size: 11px; margin: 0 4px }
+.drum-settings .field { margin: 4px 0 8px }
