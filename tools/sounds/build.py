@@ -57,6 +57,8 @@ SETS = {
     'upright-bass': dict(BASS, folder='vsco-2-ce', sfz='ContrabassPizz.sfz', name='Upright bass (pizzicato)', about='Solo double bass, plucked', source='Versilian Studios, VSCO 2 Community Edition', licence=CC0),
     'splendid': dict(PIANO, folder='splendid-grand-piano', sfz='Splendid Grand Piano.sfz', name='Splendid Grand', about='Steinway grand, four dynamics', source='AKAI (SFZ mapping by kinwie)', licence='Public domain'),
     'upright-piano': dict(PIANO, folder='vsco-2-ce', sfz='UprightPiano.sfz', name='Upright piano', about='Upright piano, three dynamics', source='Versilian Studios, VSCO 2 Community Edition', licence=CC0),
+    'fm-epiano': dict(PIANO, folder='fm-piano1/FM-Piano1 SFZ+FLAC-20190916', sfz='FM-Piano1 20190916.sfz', name='Electric piano (FM)',
+                      about='1980s DX7-style electric piano: a bell-like attack and a soft fade', source='FreePats (FM Synthesized Piano #1)', licence=CC0),
     'acoustic-archtop': dict(GUITAR, folder='shinyguitar/Shinyguitar', sfz='Programs/main.sfz', defines={'$sample_dir': '../Samples'}, cc={100: 127}, shift=0,
                              name='Acoustic (archtop)', about='Archtop guitar through a microphone: warm and woody', source='Karoryfer Samples (Shinyguitar)', licence=CC0),
     'clean-electric': dict(GUITAR, folder='fsbs-clean-guitar/EGuitarFSBS-clean bridge small SFZ+FLAC-20260807', sfz='EGuitarFSBS-clean bridge small 20260807.sfz',

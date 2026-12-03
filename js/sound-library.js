@@ -16,9 +16,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const SYNTH = { id: 'synth', name: 'Synth', about: 'Made in the browser, nothing to download' };
 // The piano's original sample set (sounds/piano/*.mp3, played by js/piano/sound.js with smplr).
 const SALAMANDER = { id: 'salamander', name: 'Salamander Grand', about: 'Yamaha C5 grand', source: 'Alexander Holm', licence: 'CC BY 3.0 (credit required)' };
+// The piano's synthesized organ (js/piano/sound.js), with or without a slow vibrato: nothing to download.
+export const ORGANS = [
+  { id: 'organ', name: 'Organ', about: 'Drawbar organ made in the browser, nothing to download' },
+  { id: 'organ-vibrato', name: 'Organ with vibrato', about: 'Drawbar organ with a slow vibrato, made in the browser' }
+];
 const DEFAULTS = { bass: 'growlybass', piano: 'salamander', drums: 'big-rusty' };
 
-export const soundOptions = inst => [SYNTH, ...(inst === 'piano' ? [SALAMANDER] : []), ...(SOUND_SETS[inst] || [])];
+export const soundOptions = inst => [SYNTH, ...(inst === 'piano' ? [SALAMANDER] : []), ...(SOUND_SETS[inst] || []), ...(inst === 'piano' ? ORGANS : [])];
 export function chosenSound(inst) {
   const id = (getSettings().soundSets || {})[inst];
   return soundOptions(inst).some(o => o.id === id) ? id : DEFAULTS[inst] || 'synth';

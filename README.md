@@ -174,7 +174,8 @@ js/rhythm-grid.js      the one-bar step grid (bass rhythm cards, drum grids)
 js/lesson-extras.js    rhythm-grid cards and tasks, technique cards with drawings, roots-on-the-kick step
 js/timing-progress.js  the timing chart on Progress (bias and spread per session)
 js/bass/               neck tools, bass sound, drills, play-alongs (tabs/), lessons/ (6 levels), review, progress
-js/piano/              keyboard view and Keyboard tab, sampler (Salamander, sounds/piano), drills, tempo trainer,
+js/piano/              keyboard view and Keyboard tab, sampler (Salamander, sounds/piano), electric piano (FM set) and synth
+                       drawbar organ (sound.js), drills, tempo trainer,
                        pieces and the four-view play-along, lessons/ (6 levels), review, progress, ear page
 js/drums/              Kit tab (pads, grid, notation), scoring, drills, songs and play-along, lessons/, review
 ```

@@ -86,3 +86,34 @@ Raw downloads are in `~/sound-samples/` (`shinyguitar/`, `fsbs-clean-guitar/`, `
   (a dropped connection, not an app error, and not reproducible on its own). `python3 -m http.server` only queues 5
   connections, and a sound set fetches 20–30 files at once. `tools/serve.py` now queues 64 and takes a bind
   address, and `tools/smoke.mjs` uses it. After that: two full runs, all clean.
+
+---
+
+## Part 3: Electric piano and organ (piano Sound picker) — done
+
+**What was added**: the piano Sound picker (Settings, and Keyboard → More) now also lists **Electric piano (FM)**,
+**Organ** and **Organ with vibrato**.
+
+- **Electric piano (FM)**: recorded samples, so no synthesized fallback was needed. Source: FreePats *FM Synthesized
+  Piano #1*, recordings of the free Hexter emulation of the Yamaha DX7 "E. Piano 1" patch (the 1980s electric piano
+  sound). `LICENSE.txt` in the download is CC0 1.0 Universal, and its README says the same. Web set: 12 samples
+  (the library has one every 6 semitones), 1 layer, 438 KB, in `sounds/piano/fm-epiano/` with its `LICENSE.txt`.
+  Credited on Progress → About automatically.
+- **Organ**: made in the browser, nothing to download (`js/piano/sound.js`). Drawbar-style additive tone: the nine
+  drawbar footages added up into one waveform per note (registration 88 8400 000: 16', 5⅓', 8' full and a little 4').
+  It holds steady while the note lasts and has a short release, like a real organ, without a piano's fade.
+  **Organ with vibrato** adds a slow, gentle vibrato (about 6 Hz, ±7 cents) that eases in over a quarter second.
+
+**Choices I made**
+- *Note length:* an organ has to know how long to hold, which the sound engine never knew. `pluckAt` now takes an
+  optional length in seconds, and the piano play-along passes each note's real length. Elsewhere (tapping a key,
+  drills, review) the organ holds for 0.9 s. Every other sound ignores the length, so nothing else changes.
+- *Levels*, measured live in the browser (RMS of the first 0.45 s of middle C): piano synth 0.10, Splendid 0.15,
+  electric piano 0.21 → trimmed to about 0.15, organ about 0.09 (it's a held tone, so it sounds fuller than the
+  number suggests; a 4-note chord still stays under full scale).
+- *Not used:* jRhodes3c/3d (CC BY-NC / NC-SA), Greg Sullivan E-Pianos (CC BY 3.0: not CC0 or public domain), Electric V
+  and PiAnnette (commercial). FreePats also has CC0 drawbar organ *samples*, but you asked for the organ to be
+  synthesized, so I didn't download them.
+
+**Tests added**: the picker lists the three new choices on piano only; drawbar footages land on the right harmonics
+at the right levels. Smoke test clean on every instrument, both orientations.

@@ -319,7 +319,7 @@ function player(el, piece) {
       at(t, () => { t0 = t; showAt(pos); });
       events.filter(e => e.start >= pos - 1e-6 && e.start < pos + 1 - 1e-6).forEach(e => {
         const nt = t + (e.start - pos) * spb, mine = yours(e);
-        if (!mine || prefs.guide) e.midis.forEach(m => pluckAt(m, nt, mine ? 0.25 : 0.8));
+        if (!mine || prefs.guide) e.midis.forEach(m => pluckAt(m, nt, mine ? 0.25 : 0.8, e.beats * spb));
         // light each note's key as it sounds, in its color
         at(nt, () => { if (running) lightKeys([...litList.filter(x => !e.midis.includes(x.m)), ...e.midis.map(m => ({ m, cls: colorOf(m, e), hand: e.hand }))]); });
       });

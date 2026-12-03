@@ -29,3 +29,19 @@ test('sound choices: synth first, every listed set exists with a licence', () =>
     for (const f of meta.files) assert.ok(existsSync(new URL(f.file, dir)), `${s.id}/${f.file}`);
   }
 });
+
+test('piano: electric piano set and the two organs are choices; organs only on piano', () => {
+  const ids = L.soundOptions('piano').map(o => o.id);
+  for (const id of ['fm-epiano', 'organ', 'organ-vibrato']) assert.ok(ids.includes(id), id);
+  for (const inst of ['guitar', 'bass', 'drums']) assert.ok(!L.soundOptions(inst).some(o => o.id.startsWith('organ')), inst);
+  assert.deepEqual(L.soundOptions('guitar').map(o => o.id), ['synth', 'acoustic-archtop', 'clean-electric', 'nylon']);
+});
+
+test('organ drawbars: 8 = full, each step about 3 dB, footages on the right harmonics', async () => {
+  const { drawbarAmps } = await import('../js/piano/sound.js');
+  const a = drawbarAmps([8, 8, 8, 4, 0, 0, 0, 0, 0]);
+  assert.equal(a[1], 1); assert.equal(a[2], 1); assert.equal(a[3], 1);   // 16', 8' (the key's pitch), 5 1/3'
+  assert.ok(Math.abs(a[4] - 10 ** (-12 / 20)) < 1e-9);                     // 4' at drawbar 4
+  assert.equal(a[6] + a[8] + a[10] + a[12] + a[16], 0);
+  assert.equal(drawbarAmps([0, 0, 0, 0, 0, 0, 0, 0, 8])[16], 1);          // 1' = harmonic 16
+});

@@ -59,6 +59,13 @@ export const SOUND_SETS = {
       "about": "Upright piano, three dynamics",
       "source": "Versilian Studios, VSCO 2 Community Edition",
       "licence": "CC0 1.0 (public domain dedication)"
+    },
+    {
+      "id": "fm-epiano",
+      "name": "Electric piano (FM)",
+      "about": "1980s DX7-style electric piano: a bell-like attack and a soft fade",
+      "source": "FreePats (FM Synthesized Piano #1)",
+      "licence": "CC0 1.0 (public domain dedication)"
     }
   ],
   "guitar": [

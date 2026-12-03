@@ -1,0 +1,73 @@
+{
+ "name": "Electric piano (FM)",
+ "about": "1980s DX7-style electric piano: a bell-like attack and a soft fade",
+ "source": "FreePats (FM Synthesized Piano #1)",
+ "licence": "CC0 1.0 (public domain dedication)",
+ "instrument": "piano",
+ "id": "fm-epiano",
+ "layers": [
+  80
+ ],
+ "files": [
+  {
+   "midi": 30,
+   "layer": 0,
+   "file": "n30-0.mp3"
+  },
+  {
+   "midi": 36,
+   "layer": 0,
+   "file": "n36-0.mp3"
+  },
+  {
+   "midi": 42,
+   "layer": 0,
+   "file": "n42-0.mp3"
+  },
+  {
+   "midi": 48,
+   "layer": 0,
+   "file": "n48-0.mp3"
+  },
+  {
+   "midi": 54,
+   "layer": 0,
+   "file": "n54-0.mp3"
+  },
+  {
+   "midi": 60,
+   "layer": 0,
+   "file": "n60-0.mp3"
+  },
+  {
+   "midi": 66,
+   "layer": 0,
+   "file": "n66-0.mp3"
+  },
+  {
+   "midi": 72,
+   "layer": 0,
+   "file": "n72-0.mp3"
+  },
+  {
+   "midi": 78,
+   "layer": 0,
+   "file": "n78-0.mp3"
+  },
+  {
+   "midi": 84,
+   "layer": 0,
+   "file": "n84-0.mp3"
+  },
+  {
+   "midi": 90,
+   "layer": 0,
+   "file": "n90-0.mp3"
+  },
+  {
+   "midi": 96,
+   "layer": 0,
+   "file": "n96-0.mp3"
+  }
+ ]
+}

@@ -60,8 +60,9 @@ function pluckBuffer(midi) {
   return cache[midi] = buf;
 }
 
-// Another instrument's sound (bass, piano) replaces the guitar pluck for every note the
-// app plays: setVoice((midi, t, volume, out) => t). Guitar never sets one.
+// Another sound (bass, piano, a recorded guitar) replaces the synth pluck for every note the
+// app plays: setVoice((midi, t, volume, out, dur) => t). dur (seconds) is only known in tempo
+// (the piano play-along); sounds that ring out on their own ignore it, the organ holds for it.
 let voice = null;
 export const setVoice = fn => { voice = fn; };
 
@@ -72,11 +73,12 @@ export function pluck(midi, when = 0) {
 }
 
 // Play a note at an exact audio-clock time (see now()). Use this for anything
-// in tempo, so every note is measured from one start time. volume 0..1.
-export function pluckAt(midi, t, volume = 1) {
+// in tempo, so every note is measured from one start time. volume 0..1; dur: the note's
+// length in seconds, when known.
+export function pluckAt(midi, t, volume = 1, dur) {
   const c = context();
   if (!c) return 0;
-  if (voice) return voice(midi, t, volume, master) ?? t;
+  if (voice) return voice(midi, t, volume, master, dur) ?? t;
   const src = c.createBufferSource(), g = c.createGain();
   src.buffer = pluckBuffer(midi);
   g.gain.value = 0.45 * volume;
