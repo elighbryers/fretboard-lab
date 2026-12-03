@@ -151,3 +151,30 @@ at the right levels. Smoke test clean on every instrument, both orientations.
 kit map (your notes first, General MIDI fallback, moving a note). In the browser, a fake e-kit was injected in place
 of Web MIDI: it mapped crash → 77 and ride → 80 + 81 (two zones), saved, and back on the Kit tab notes 80, 77 and 36
 played ride, crash and kick. The playhead lit notes in both stem styles. The map screen is in the smoke test.
+
+---
+
+## Part 5: Privacy page — done
+
+- A short, plain-language **Privacy** page at `#progress?page=privacy` (`js/privacy.js`). It's linked from Progress →
+  Settings ("Privacy: what's stored…"), from About, and from the Your data card.
+- It covers:
+  - **What's stored:** progress, review schedule, log, streak, badges, tempos and settings, in this browser on this
+    device only. It also explains the offline copy of the app's files and sounds.
+  - **What's sent:** nothing about you. No accounts, analytics, ads or tracking cookies. It says honestly that the
+    web server sees ordinary request details, like any site.
+  - **Microphone and MIDI:** used only when you ask, analysed on the device, never recorded or sent, and the mic
+    stops when you leave the screen.
+  - **Export or delete:** an **Export my progress** button right on the page; a link to Your data → Reset all
+    progress; clearing site data; and a note that Safari on iPhone/iPad can delete a site's data after about a week
+    away unless the app is on the Home Screen.
+  - **If accounts are added:** this page will be updated *before* they arrive, and using the app without an account
+    stays possible.
+  - Dated "Last updated 3 December 2026".
+- **Checked before writing it:** apart from the bundled libraries, nothing in the app's code or pages points to
+  another website, and the only data saved is localStorage (plus sessionStorage for two one-off screen flags). So
+  "nothing is sent anywhere" is true today.
+- **Left out on purpose:** a contact email (I don't know which one you'd want; easy to add in `js/privacy.js`), and any
+  legal wording. The research file suggests a lawyer-reviewed policy before charging money or adding accounts.
+- Tested: Export from the page downloads `fretboard-lab-progress-<date>.json`, and the Your data link opens Progress
+  at that card. Both `?page=privacy` and `?page=data` are in the smoke test for all four instruments.

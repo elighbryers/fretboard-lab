@@ -14,7 +14,7 @@ const server = spawn('python3', ['tools/serve.py', String(port), '127.0.0.1'], {
 await new Promise(r => setTimeout(r, 700));
 
 const COMMON = ['#learn', '#fretboard', '#practice', '#practice?tool=metronome', '#practice?tool=tuner', '#practice?tool=timer', '#practice?tool=drills',
-  '#practice?tool=rhythm', '#practice?tool=playalong', '#practice?tool=log', '#progress', '#ear', '#learn?review=1', '#learn?placement=1'];
+  '#practice?tool=rhythm', '#practice?tool=playalong', '#practice?tool=log', '#progress', '#progress?page=privacy', '#progress?page=data', '#ear', '#learn?review=1', '#learn?placement=1'];
 const ROUTES = {
   guitar: ['#learn?lesson=l1-1', '#practice?tool=playalong&tab=ode-to-joy'],
   bass: [], piano: [], drums: []

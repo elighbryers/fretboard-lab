@@ -63,6 +63,7 @@ js/practice/rhythm.js      Rhythm: tap along, early/late and spread, calibration
 js/playalong/*.js     play-along tabs as data (one file per tab, listed in index.js)
 js/ui.js              shared volume sliders and small helpers
 js/tabs/progress.js   at-a-glance tiles, charts, weak spots, drill/tab stats, badges, export/import
+js/privacy.js         the Privacy page (#progress?page=privacy; ?page=data jumps to Your data): update it before accounts
 js/review.js          spaced review (FSRS for facts, Leitner boxes for chord shapes and rhythms) and today's session; pure logic
 js/vendor/ts-fsrs.js  ts-fsrs 5.4.2 (MIT), unmodified, so FSRS loads without a build step or a CDN
 tools/validate-lessons.mjs   lesson validator: node tools/validate-lessons.mjs (see Lessons below)

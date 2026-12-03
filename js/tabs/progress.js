@@ -15,6 +15,7 @@ import { hasSoundChoice, soundPickerHTML, paintSoundStatus, soundCreditsHTML } f
 import { micSettingsHTML, wireMicSettings } from '../mic.js';
 import { registeredList, registered } from '../registry.js';
 import { midiSettingsHTML, wireMidiSettings } from '../midi.js';
+import { privacyHTML } from '../privacy.js';
 
 let el, fb, pending = null, resizeTimer = null;
 const $ = sel => el.querySelector(sel);
@@ -36,7 +37,7 @@ export default {
 
   mount(sec) {
     el = sec;
-    el.innerHTML = `
+    el.innerHTML = `<div id="p-main">
       <h2>Progress</h2>
       <p class="p-note" id="p-note" hidden></p>
       <div class="backup-nudge" id="p-backup" hidden></div>
@@ -69,15 +70,17 @@ export default {
         ${micSettingsHTML()}
         ${midiSettingsHTML()}
         ${registeredList('settings').map(x => x.html()).join('')}
+        <p class="small"><a href="#progress?page=privacy">Privacy</a>: what's stored (only on this device), the microphone, and how to export or delete your data.</p>
       </section>
       <section class="p-card" id="p-about"><h3>About</h3>
         <p class="small">Fretboard Lab is built with: <b>ts-fsrs</b> (MIT), <b>abcjs</b> (MIT) for notation and <b>smplr</b> (MIT) for the piano sampler.
         Every melody is original or a public-domain tune arranged for this app.</p>
         <p class="small">Recorded sounds (pick one under Settings → Sound; the synth is made in the browser). Each folder in
           <code>sounds/</code> keeps its licence file. Thank you to everyone who released these for free:</p>
-        ${soundCreditsHTML()}</section>
-      <section class="p-card"><h3>Your data</h3>
-        <p class="muted sub">Progress is saved in this browser only. Export it to keep a copy or move it to another device.</p>
+        ${soundCreditsHTML()}
+        <p class="small"><a href="#progress?page=privacy">Privacy</a></p></section>
+      <section class="p-card" id="p-data"><h3>Your data</h3>
+        <p class="muted sub">Progress is saved in this browser only. Export it to keep a copy or move it to another device. <a href="#progress?page=privacy">Privacy</a></p>
         <p class="export-status" id="p-export-status"></p>
         <div class="row">
           <button id="p-export">Export progress</button>
@@ -86,7 +89,8 @@ export default {
         <div id="p-import-box" hidden></div>
         <p class="muted" id="p-data-msg" aria-live="polite"></p>
         <button id="p-reset" class="quiet">Reset all progress</button>
-      </section>`;
+      </section></div>
+      <div id="p-privacy" hidden></div>`;
 
     fb = new Fretboard($('#p-board'), { mode: 'tap', view: [0, 12], labels: 'none', playOnTap: false,
       ariaLabel: 'Heat map of note finder accuracy', onTap: ({ s, f }) => this.boardNote(s, f) });
@@ -138,7 +142,18 @@ export default {
     });
   },
 
-  show() {
+  show(params) {
+    // #progress?page=privacy: the Privacy page in place of the numbers; ?page=data scrolls to Your data.
+    const page = params?.get('page');
+    $('#p-main').hidden = page === 'privacy';
+    $('#p-privacy').hidden = page !== 'privacy';
+    if (page === 'privacy') {
+      $('#p-privacy').innerHTML = privacyHTML();
+      $('#pv-export').onclick = () => { this.exportNow(); $('#pv-export').textContent = 'Saved to your downloads ✓'; };
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (page === 'data') requestAnimationFrame(() => $('#p-data')?.scrollIntoView({ block: 'start' }));
     const imported = sessionStorage.getItem('fl-imported');
     sessionStorage.removeItem('fl-imported');
     const badges = checkMilestones(), fresh = badges.filter(b => b.fresh);

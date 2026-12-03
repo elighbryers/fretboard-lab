@@ -911,3 +911,10 @@ button.small { padding: 6px 10px; font-size: 13px; min-height: 36px }
 .km-list li.on { background: var(--panel2); outline: 1px solid var(--blue) }
 .km-list .limb { font-size: 11px; margin: 0 4px }
 .drum-settings .field { margin: 4px 0 8px }
+
+/* ---------- Privacy page (js/privacy.js) ---------- */
+.privacy { max-width: 680px; line-height: 1.5 }
+.privacy .lead { font-size: 17px; color: var(--text) }
+.privacy h3 { margin: 22px 0 6px; color: var(--pink) }
+.privacy ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+.privacy li button { display: block; margin-top: 6px }
