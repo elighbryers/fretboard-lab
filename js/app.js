@@ -1,5 +1,6 @@
 // App shell: builds the tab bar, routes #hash -> tab, wires global settings.
-import { unlock, setMuted, supported as audioSupported } from './audio.js';
+import { unlock, setMuted, setVoice, supported as audioSupported } from './audio.js';
+import { wireSound, noteVoice } from './sound-library.js';
 import { getSettings, setSetting, onSave, getInstrument } from './storage.js';
 import { registered } from './registry.js';
 import { checkMilestones } from './stats.js';
@@ -20,6 +21,11 @@ const INSTRUMENT = getInstrument();
 if (INSTRUMENT !== 'guitar') {
   try { await import(`./${INSTRUMENT}/index.js`); }
   catch (e) { console.warn(`Could not load the ${INSTRUMENT} files`, e); }
+} else {
+  // Guitar's Sound choice: the synth pluck (no voice) or a recorded set from sounds/guitar/.
+  // Levels bring each set to about the synth's loudness (measured: RMS of the first 0.4 s).
+  const LEVEL = { 'acoustic-archtop': 1.1, 'clean-electric': 0.35, nylon: 0.42 };
+  wireSound('guitar', { apply: set => setVoice(set ? noteVoice(set, LEVEL[set.meta.id] ?? 0.5) : null) });
 }
 
 // Each tab: { id, title, icon, soon?, mount(el), show(params), hide() }

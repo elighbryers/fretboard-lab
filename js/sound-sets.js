@@ -61,6 +61,29 @@ export const SOUND_SETS = {
       "licence": "CC0 1.0 (public domain dedication)"
     }
   ],
+  "guitar": [
+    {
+      "id": "acoustic-archtop",
+      "name": "Acoustic (archtop)",
+      "about": "Archtop guitar through a microphone: warm and woody",
+      "source": "Karoryfer Samples (Shinyguitar)",
+      "licence": "CC0 1.0 (public domain dedication)"
+    },
+    {
+      "id": "clean-electric",
+      "name": "Electric clean",
+      "about": "Fender electric, bridge pickup, clean amp",
+      "source": "FreePats (FSBS Electric Guitar Clean)",
+      "licence": "CC0 1.0 (public domain dedication)"
+    },
+    {
+      "id": "nylon",
+      "name": "Nylon (classical)",
+      "about": "Spanish classical guitar, soft and round",
+      "source": "FreePats (Spanish Classical Guitar)",
+      "licence": "CC0 1.0 (public domain dedication)"
+    }
+  ],
   "drums": [
     {
       "id": "big-rusty",

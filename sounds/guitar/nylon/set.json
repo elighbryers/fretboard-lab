@@ -1,0 +1,164 @@
+{
+ "name": "Nylon (classical)",
+ "about": "Spanish classical guitar, soft and round",
+ "source": "FreePats (Spanish Classical Guitar)",
+ "licence": "CC0 1.0 (public domain dedication)",
+ "instrument": "guitar",
+ "id": "nylon",
+ "layers": [
+  80,
+  118
+ ],
+ "files": [
+  {
+   "midi": 40,
+   "layer": 0,
+   "file": "n40-0.mp3"
+  },
+  {
+   "midi": 40,
+   "layer": 1,
+   "file": "n40-1.mp3"
+  },
+  {
+   "midi": 43,
+   "layer": 0,
+   "file": "n43-0.mp3"
+  },
+  {
+   "midi": 43,
+   "layer": 1,
+   "file": "n43-1.mp3"
+  },
+  {
+   "midi": 47,
+   "layer": 0,
+   "file": "n47-0.mp3"
+  },
+  {
+   "midi": 47,
+   "layer": 1,
+   "file": "n47-1.mp3"
+  },
+  {
+   "midi": 50,
+   "layer": 0,
+   "file": "n50-0.mp3"
+  },
+  {
+   "midi": 50,
+   "layer": 1,
+   "file": "n50-1.mp3"
+  },
+  {
+   "midi": 52,
+   "layer": 0,
+   "file": "n52-0.mp3"
+  },
+  {
+   "midi": 52,
+   "layer": 1,
+   "file": "n52-1.mp3"
+  },
+  {
+   "midi": 55,
+   "layer": 0,
+   "file": "n55-0.mp3"
+  },
+  {
+   "midi": 55,
+   "layer": 1,
+   "file": "n55-1.mp3"
+  },
+  {
+   "midi": 58,
+   "layer": 0,
+   "file": "n58-0.mp3"
+  },
+  {
+   "midi": 58,
+   "layer": 1,
+   "file": "n58-1.mp3"
+  },
+  {
+   "midi": 61,
+   "layer": 0,
+   "file": "n61-0.mp3"
+  },
+  {
+   "midi": 61,
+   "layer": 1,
+   "file": "n61-1.mp3"
+  },
+  {
+   "midi": 64,
+   "layer": 0,
+   "file": "n64-0.mp3"
+  },
+  {
+   "midi": 64,
+   "layer": 1,
+   "file": "n64-1.mp3"
+  },
+  {
+   "midi": 67,
+   "layer": 0,
+   "file": "n67-0.mp3"
+  },
+  {
+   "midi": 67,
+   "layer": 1,
+   "file": "n67-1.mp3"
+  },
+  {
+   "midi": 70,
+   "layer": 0,
+   "file": "n70-0.mp3"
+  },
+  {
+   "midi": 70,
+   "layer": 1,
+   "file": "n70-1.mp3"
+  },
+  {
+   "midi": 73,
+   "layer": 0,
+   "file": "n73-0.mp3"
+  },
+  {
+   "midi": 73,
+   "layer": 1,
+   "file": "n73-1.mp3"
+  },
+  {
+   "midi": 76,
+   "layer": 0,
+   "file": "n76-0.mp3"
+  },
+  {
+   "midi": 76,
+   "layer": 1,
+   "file": "n76-1.mp3"
+  },
+  {
+   "midi": 79,
+   "layer": 0,
+   "file": "n79-0.mp3"
+  },
+  {
+   "midi": 79,
+   "layer": 1,
+   "file": "n79-1.mp3"
+  },
+  {
+   "midi": 82,
+   "layer": 0,
+   "file": "n82-0.mp3"
+  },
+  {
+   "midi": 82,
+   "layer": 1,
+   "file": "n82-1.mp3"
+  }
+ ]
+}

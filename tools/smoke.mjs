@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
 
 const root = new URL('..', import.meta.url).pathname;
 const port = 8700 + Math.floor(Math.random() * 200);
-const server = spawn('python3', ['-m', 'http.server', String(port), '--bind', '127.0.0.1'], { cwd: root, stdio: 'ignore' });
+const server = spawn('python3', ['tools/serve.py', String(port), '127.0.0.1'], { cwd: root, stdio: 'ignore' });
 await new Promise(r => setTimeout(r, 700));
 
 const COMMON = ['#learn', '#fretboard', '#practice', '#practice?tool=metronome', '#practice?tool=tuner', '#practice?tool=timer', '#practice?tool=drills',

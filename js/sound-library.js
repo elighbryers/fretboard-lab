@@ -2,7 +2,8 @@
 // Sets live in sounds/<instrument>/<id>/ (made by tools/sounds/build.py from CC0 and public-domain
 // libraries; js/sound-sets.js lists them). Only the chosen set downloads, after the first tap,
 // and the synth plays until it has arrived. The service worker keeps every file it fetched, so
-// a set works offline once it has been heard. Guitar has only the synth.
+// a set works offline once it has been heard. Guitar starts on its synth pluck; its recorded sets
+// (acoustic archtop, clean electric, nylon) are wired in js/app.js.
 //
 //   wireSound('bass', { apply: set => setVoice(set ? noteVoice(set) : bassVoice) });
 //   soundPickerHTML('bass')   // a <select> that every copy keeps in sync (Fretboard More, Settings)

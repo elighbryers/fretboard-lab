@@ -1,0 +1,164 @@
+{
+ "name": "Acoustic (archtop)",
+ "about": "Archtop guitar through a microphone: warm and woody",
+ "source": "Karoryfer Samples (Shinyguitar)",
+ "licence": "CC0 1.0 (public domain dedication)",
+ "instrument": "guitar",
+ "id": "acoustic-archtop",
+ "layers": [
+  80,
+  118
+ ],
+ "files": [
+  {
+   "midi": 40,
+   "layer": 0,
+   "file": "n40-0.mp3"
+  },
+  {
+   "midi": 40,
+   "layer": 1,
+   "file": "n40-1.mp3"
+  },
+  {
+   "midi": 42,
+   "layer": 0,
+   "file": "n42-0.mp3"
+  },
+  {
+   "midi": 42,
+   "layer": 1,
+   "file": "n42-1.mp3"
+  },
+  {
+   "midi": 45,
+   "layer": 0,
+   "file": "n45-0.mp3"
+  },
+  {
+   "midi": 45,
+   "layer": 1,
+   "file": "n45-1.mp3"
+  },
+  {
+   "midi": 48,
+   "layer": 0,
+   "file": "n48-0.mp3"
+  },
+  {
+   "midi": 48,
+   "layer": 1,
+   "file": "n48-1.mp3"
+  },
+  {
+   "midi": 51,
+   "layer": 0,
+   "file": "n51-0.mp3"
+  },
+  {
+   "midi": 51,
+   "layer": 1,
+   "file": "n51-1.mp3"
+  },
+  {
+   "midi": 54,
+   "layer": 0,
+   "file": "n54-0.mp3"
+  },
+  {
+   "midi": 54,
+   "layer": 1,
+   "file": "n54-1.mp3"
+  },
+  {
+   "midi": 57,
+   "layer": 0,
+   "file": "n57-0.mp3"
+  },
+  {
+   "midi": 57,
+   "layer": 1,
+   "file": "n57-1.mp3"
+  },
+  {
+   "midi": 60,
+   "layer": 0,
+   "file": "n60-0.mp3"
+  },
+  {
+   "midi": 60,
+   "layer": 1,
+   "file": "n60-1.mp3"
+  },
+  {
+   "midi": 63,
+   "layer": 0,
+   "file": "n63-0.mp3"
+  },
+  {
+   "midi": 63,
+   "layer": 1,
+   "file": "n63-1.mp3"
+  },
+  {
+   "midi": 66,
+   "layer": 0,
+   "file": "n66-0.mp3"
+  },
+  {
+   "midi": 66,
+   "layer": 1,
+   "file": "n66-1.mp3"
+  },
+  {
+   "midi": 69,
+   "layer": 0,
+   "file": "n69-0.mp3"
+  },
+  {
+   "midi": 69,
+   "layer": 1,
+   "file": "n69-1.mp3"
+  },
+  {
+   "midi": 72,
+   "layer": 0,
+   "file": "n72-0.mp3"
+  },
+  {
+   "midi": 72,
+   "layer": 1,
+   "file": "n72-1.mp3"
+  },
+  {
+   "midi": 75,
+   "layer": 0,
+   "file": "n75-0.mp3"
+  },
+  {
+   "midi": 75,
+   "layer": 1,
+   "file": "n75-1.mp3"
+  },
+  {
+   "midi": 78,
+   "layer": 0,
+   "file": "n78-0.mp3"
+  },
+  {
+   "midi": 78,
+   "layer": 1,
+   "file": "n78-1.mp3"
+  },
+  {
+   "midi": 81,
+   "layer": 0,
+   "file": "n81-0.mp3"
+  },
+  {
+   "midi": 81,
+   "layer": 1,
+   "file": "n81-1.mp3"
+  }
+ ]
+}

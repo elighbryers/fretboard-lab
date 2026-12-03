@@ -1,0 +1,124 @@
+{
+ "name": "Electric clean",
+ "about": "Fender electric, bridge pickup, clean amp",
+ "source": "FreePats (FSBS Electric Guitar Clean)",
+ "licence": "CC0 1.0 (public domain dedication)",
+ "instrument": "guitar",
+ "id": "clean-electric",
+ "layers": [
+  80,
+  118
+ ],
+ "files": [
+  {
+   "midi": 41,
+   "layer": 0,
+   "file": "n41-0.mp3"
+  },
+  {
+   "midi": 41,
+   "layer": 1,
+   "file": "n41-1.mp3"
+  },
+  {
+   "midi": 45,
+   "layer": 0,
+   "file": "n45-0.mp3"
+  },
+  {
+   "midi": 45,
+   "layer": 1,
+   "file": "n45-1.mp3"
+  },
+  {
+   "midi": 48,
+   "layer": 0,
+   "file": "n48-0.mp3"
+  },
+  {
+   "midi": 48,
+   "layer": 1,
+   "file": "n48-1.mp3"
+  },
+  {
+   "midi": 52,
+   "layer": 0,
+   "file": "n52-0.mp3"
+  },
+  {
+   "midi": 52,
+   "layer": 1,
+   "file": "n52-1.mp3"
+  },
+  {
+   "midi": 55,
+   "layer": 0,
+   "file": "n55-0.mp3"
+  },
+  {
+   "midi": 55,
+   "layer": 1,
+   "file": "n55-1.mp3"
+  },
+  {
+   "midi": 59,
+   "layer": 0,
+   "file": "n59-0.mp3"
+  },
+  {
+   "midi": 59,
+   "layer": 1,
+   "file": "n59-1.mp3"
+  },
+  {
+   "midi": 64,
+   "layer": 0,
+   "file": "n64-0.mp3"
+  },
+  {
+   "midi": 64,
+   "layer": 1,
+   "file": "n64-1.mp3"
+  },
+  {
+   "midi": 67,
+   "layer": 0,
+   "file": "n67-0.mp3"
+  },
+  {
+   "midi": 67,
+   "layer": 1,
+   "file": "n67-1.mp3"
+  },
+  {
+   "midi": 71,
+   "layer": 0,
+   "file": "n71-0.mp3"
+  },
+  {
+   "midi": 71,
+   "layer": 1,
+   "file": "n71-1.mp3"
+  },
+  {
+   "midi": 74,
+   "layer": 0,
+   "file": "n74-0.mp3"
+  },
+  {
+   "midi": 74,
+   "layer": 1,
+   "file": "n74-1.mp3"
+  },
+  {
+   "midi": 80,
+   "layer": 0,
+   "file": "n80-0.mp3"
+  },
+  {
+   "midi": 80,
+   "layer": 1,
+   "file": "n80-1.mp3"
+  }
+ ]
+}

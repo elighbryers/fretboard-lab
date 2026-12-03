@@ -58,8 +58,9 @@ def midi_of(v):
     return 12 * (int(m.group(3)) + 1) + NOTE[m.group(1)] + (1 if m.group(2) == '#' else -1 if m.group(2) == 'b' else 0)
 
 
-def regions(path):
-    lines = _read(path, {})
+def regions(path, defines=None):
+    """defines: #define values the library leaves to its player (Shinyguitar's $sample_dir)."""
+    lines = _read(path, dict(defines or {}))
     text = '\n'.join(lines)
     tokens = HEADER.split(text)
     levels = {'global': {}, 'master': {}, 'group': {}, 'control': {}}

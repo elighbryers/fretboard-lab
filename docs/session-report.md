@@ -44,3 +44,45 @@ Chromium already in `~/Library/Caches/ms-playwright`) in this session's scratch 
 and YIN reading detuned strings from low B to high e to within 2 cents). Checked in headless Chrome with a fake
 microphone playing generated tones: A2 +3 cents showed "A2 +3 cents, In tune" in green; G3 −20 cents showed "Flat:
 tune up". The smoke test now opens the tuner on every instrument.
+
+---
+
+## Part 2: Guitar sounds — done (three recorded sets)
+
+**What was added**: Settings → Sound (and Fretboard → More → Sound) on guitar now offers **Synth** (still the
+default), **Acoustic (archtop)**, **Electric clean** and **Nylon (classical)**. Each set is credited on Progress →
+About (the list is built from the same catalogue) and has its own `LICENSE.txt` in `sounds/guitar/<id>/`.
+
+| Set | Source | Licence (file I opened) | Web set |
+|---|---|---|---|
+| Acoustic (archtop) | Karoryfer Samples, *Shinyguitar* (GitHub release v1.002, 368 MB zip) | `LICENSE`: CC0 1.0 Universal; readme: "royalty-free for all commercial and non-commercial use" | 15 notes × 2 layers, 886 KB |
+| Electric clean | FreePats, *FSBS Electric Guitar Clean #1*, small bridge-pickup bank (3 MB) | `LICENSE.txt`: CC0 1.0 Universal; README says CC0 | 11 notes × 2 layers, 669 KB |
+| Nylon (classical) | FreePats, *Spanish Classical Guitar* (4.5 MB) | `cc0.txt`: CC0 1.0 Universal; readme says CC0 | 15 notes × 2 layers, 754 KB |
+
+Raw downloads are in `~/sound-samples/` (`shinyguitar/`, `fsbs-clean-guitar/`, `spanish-classical-guitar/`, archives in
+`_downloads/`), not in the repo. Free disk space was checked before each download: 65 GB throughout.
+
+**Looked at and skipped**
+- *Steel-string acoustic*: the catalogue has no CC0 one. FreePats' *FSS Steel-String* is GPL-3.0 → skipped. So
+  "acoustic" is Shinyguitar's archtop heard through its **microphone** (its pickup/mic blend set fully to mic). It's a
+  real acoustic guitar body sound, but warmer and less bright than a flat-top dreadnought.
+- *Ovation Guitar*, *Damien's Funky Guitar* (sfzinstruments GitHub): no licence file at all → unclear → skipped.
+- *Emilyguitar*, *Black and Green Guitars* (Karoryfer, CC0): fine licences, but both are electrics, and the FreePats
+  clean electric was already a better fit at 3 MB instead of 100–500 MB. Not downloaded.
+- *Metal GTX*, *Standard Guitar*, *The Slapper* (custom licences), all Commercial sets → skipped.
+
+**Choices I made**
+- Same trimming as the other instruments (`tools/sounds/build.py`): one sample every 3 semitones from E2 to about C6,
+  2 velocity layers (like bass), mono 96 kbps MP3, 0.7–0.9 MB per set.
+- The synth stays the default, so nobody downloads anything until they pick a set.
+- Each set gets its own playback level (`js/app.js`) so all four sound about equally loud (I measured the first
+  0.4 s of each: archtop was much quieter than electric and nylon).
+- Build tool: added `defines`, `cc` and `shift` options per set (Shinyguitar's `$sample_dir`, its mic blend, and its
+  octave, which automatic measuring got wrong). A region with no `pitch_keycenter` now counts as 60 (the SFZ
+  default; Shinyguitar's C4 group relied on it and was being labelled a semitone high). Only the three guitar sets
+  were rebuilt; every bass, piano and drum set is untouched. I checked every guitar MP3's real pitch against
+  `set.json`.
+- **Test server fix:** twice in this part the smoke test failed with `ERR_SOCKET_NOT_CONNECTED` on bass or piano
+  (a dropped connection, not an app error, and not reproducible on its own). `python3 -m http.server` only queues 5
+  connections, and a sound set fetches 20–30 files at once. `tools/serve.py` now queues 64 and takes a bind
+  address, and `tools/smoke.mjs` uses it. After that: two full runs, all clean.

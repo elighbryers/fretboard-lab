@@ -11,6 +11,9 @@ read in its own LICENSE / readme file. For each set this:
   3. mixes them to mono, trims the silence, fades the tail and normalises the whole set
      together (so soft layers stay softer and the kick stays louder than the hi-hat),
   4. encodes 96 kbps mono MP3 with lame, and writes set.json and LICENSE.txt.
+A set may set `defines` (#define values the library's own player supplies) and `cc` (controller
+values that replace the library's defaults, e.g. Shinyguitar's pickup/microphone blend) and `shift`
+(the octave shift, when measuring it is fooled by strong harmonics).
 Notes: one sample every 3 semitones across the instrument's range (each file is saved at
 its own pitch, which set.json records; the player repitches). Drums: each kit piece.
 
@@ -38,6 +41,7 @@ CC0 = 'CC0 1.0 (public domain dedication)'
 
 BASS = dict(instrument='bass', range=(23, 70), vels=[80, 118], maxlen=2.2)
 PIANO = dict(instrument='piano', range=(21, 108), vels=[80], maxlen=3.0)
+GUITAR = dict(instrument='guitar', range=(40, 84), vels=[80, 118], maxlen=2.5)
 # Drum pieces (js/drumkit.js) -> (key, controller overrides, longest length in seconds).
 # CC 4 is the hi-hat pedal: 0 closed, 127 open.
 GM = {'kick': (36, {}, 0.8), 'rim': (37, {}, 0.4), 'snare': (38, {}, 0.8), 'hat': (42, {4: 0}, 0.4), 'phat': (44, {4: 0}, 0.4),
@@ -53,6 +57,12 @@ SETS = {
     'upright-bass': dict(BASS, folder='vsco-2-ce', sfz='ContrabassPizz.sfz', name='Upright bass (pizzicato)', about='Solo double bass, plucked', source='Versilian Studios, VSCO 2 Community Edition', licence=CC0),
     'splendid': dict(PIANO, folder='splendid-grand-piano', sfz='Splendid Grand Piano.sfz', name='Splendid Grand', about='Steinway grand, four dynamics', source='AKAI (SFZ mapping by kinwie)', licence='Public domain'),
     'upright-piano': dict(PIANO, folder='vsco-2-ce', sfz='UprightPiano.sfz', name='Upright piano', about='Upright piano, three dynamics', source='Versilian Studios, VSCO 2 Community Edition', licence=CC0),
+    'acoustic-archtop': dict(GUITAR, folder='shinyguitar/Shinyguitar', sfz='Programs/main.sfz', defines={'$sample_dir': '../Samples'}, cc={100: 127}, shift=0,
+                             name='Acoustic (archtop)', about='Archtop guitar through a microphone: warm and woody', source='Karoryfer Samples (Shinyguitar)', licence=CC0),
+    'clean-electric': dict(GUITAR, folder='fsbs-clean-guitar/EGuitarFSBS-clean bridge small SFZ+FLAC-20260807', sfz='EGuitarFSBS-clean bridge small 20260807.sfz',
+                           name='Electric clean', about='Fender electric, bridge pickup, clean amp', source='FreePats (FSBS Electric Guitar Clean)', licence=CC0),
+    'nylon': dict(GUITAR, folder='spanish-classical-guitar/SpanishClassicalGuitar-SFZ+FLAC-20190618', sfz='SpanishClassicalGuitar-20190618.sfz',
+                  name='Nylon (classical)', about='Spanish classical guitar, soft and round', source='FreePats (Spanish Classical Guitar)', licence=CC0),
     'big-rusty': dict(DRUMS, folder='big-rusty-drums', sfz='Programs/02-basic.sfz', name='Big Rusty', about='Oversized 1980s Polish kit', source='Karoryfer Samples', licence=CC0,
                       pieces=dict(GM, tom1=(47, {}, 1.2), tom2=(45, {}, 1.3), tom3=(43, {}, 1.5))),
     'unruly': dict(DRUMS, folder='unruly-drums', sfz='Programs/03-kit-complete.sfz', name='Unruly', about='Every drum, even the kick, is a snare', source='Karoryfer Samples', licence=CC0,
@@ -64,8 +74,8 @@ SETS = {
 }
 
 
-def cc_defaults(path):
-    text = '\n'.join(sfz._read(path, {}))  # with #define names (set_cc$KICKVOL=100) resolved
+def cc_defaults(path, defines=None):
+    text = '\n'.join(sfz._read(path, dict(defines or {})))  # with #define names (set_cc$KICKVOL=100) resolved
     return {int(n): float(v) for n, v in re.findall(r'set_cc(\d+)=(-?[\d.]+)', text)}
 
 
@@ -162,10 +172,10 @@ def encode(x, scale, path):
 
 def licence_text(s):
     raw = os.path.join(RAW, s['folder'])
-    for name in ('LICENSE', 'license', 'LICENSE.txt', 'License.txt'):
+    for name in ('LICENSE', 'license', 'LICENSE.txt', 'License.txt', 'cc0.txt'):
         if os.path.exists(os.path.join(raw, name)):
             return open(os.path.join(raw, name), encoding='utf-8', errors='replace').read()
-    for name in ('README.md', 'readme.txt', 'Readme.txt'):
+    for name in ('README.md', 'readme.txt', 'Readme.txt', 'README.txt'):
         if os.path.exists(os.path.join(raw, name)):
             return open(os.path.join(raw, name), encoding='utf-8', errors='replace').read()
     return ''
@@ -188,7 +198,8 @@ def octave_shift(regs, cc0, vel):
 def build(sid):
     s = SETS[sid]
     path = os.path.join(RAW, s['folder'], s['sfz'])
-    regs, cc0 = sfz.regions(path), cc_defaults(path)
+    regs = sfz.regions(path, s.get('defines'))
+    cc0 = {**cc_defaults(path, s.get('defines')), **s.get('cc', {})}
     out = os.path.join(OUT, s['instrument'], sid)
     if os.path.exists(out):
         shutil.rmtree(out)
@@ -205,7 +216,7 @@ def build(sid):
                 clips.append((f'{piece}-{layer}.mp3', {'piece': piece, 'layer': layer}, trim(render(rs, maxlen + 0.3), maxlen)))
     else:
         lo, hi = s['range']
-        shift = octave_shift(regs, cc0, s['vels'][0])
+        shift = s['shift'] if 'shift' in s else octave_shift(regs, cc0, s['vels'][0])
         done = set()
         for real in range(lo, hi + 1, 3):
             target = real - shift  # the key in the library's own mapping
@@ -214,11 +225,12 @@ def build(sid):
                 if not rs:
                     continue
                 # the sample(s) whose own pitch is nearest the target note
-                centre = min({r.get('pitch_keycenter', target) for r in rs}, key=lambda k: (abs(k - target), k))
+                # (a region without pitch_keycenter sounds at 60, SFZ's default: Shinyguitar's C4 group)
+                centre = min({r.get('pitch_keycenter', 60) for r in rs}, key=lambda k: (abs(k - target), k))
                 if (centre, layer) in done:
                     continue
                 done.add((centre, layer))
-                pick = [(r, gain(r, cc0)) for r in rs if r.get('pitch_keycenter', target) == centre]
+                pick = [(r, gain(r, cc0)) for r in rs if r.get('pitch_keycenter', 60) == centre]
                 clips.append((f'n{centre + shift}-{layer}.mp3', {'midi': centre + shift, 'layer': layer}, trim(render(pick, s['maxlen'] + 0.3), s['maxlen'])))
     peak = max(audioop.max(c, 4) for _, _, c in clips if c) or 1
     scale = 0.89 * 32767 * 65536 / peak  # the loudest clip of the set at -1 dBFS

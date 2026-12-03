@@ -196,7 +196,7 @@ two-hand pieces (RH on top, LH below) and a "turn your phone sideways" tip.
 MP3s and `LICENSE.txt`. They are made from raw SFZ libraries kept outside the repo (`~/sound-samples`) by
 `python3 tools/sounds/build.py [id ...]` (needs macOS `afconvert`, `lame` and Python 3.9–3.12). Only CC0 or
 public-domain libraries are used; add a set to `SETS` in that file. One sample every 3 semitones (2 velocity
-layers for bass, 1 for piano), drums one soft and one hard hit per kit piece. Never commit the raw WAV/FLAC.
+layers for bass and guitar, 1 for piano), drums one soft and one hard hit per kit piece. Never commit the raw WAV/FLAC.
 
 **Tests:** `tools/test-all.sh` runs the validator, `node --test tests/*.test.mjs` and
 `tools/smoke.mjs` twice, upright (390 x 844) and sideways (`--landscape`, 844 x 390): every tab for every
@@ -205,7 +205,8 @@ dependency: install it anywhere and point `NODE_PATH` at its `node_modules`.
 
 **Credits:** abcjs and smplr (MIT), ts-fsrs (MIT), Salamander Grand Piano by Alexander Holm (CC BY 3.0),
 listed on Progress → About and in `js/vendor/README.md`. The CC0 and public-domain sound sets (Karoryfer
-Samples, Versilian Studios VSCO 2 CE, AKAI's Splendid Grand) are listed on Progress → About too.
+Samples, Versilian Studios VSCO 2 CE, AKAI's Splendid Grand, FreePats) are listed on Progress → About too.
+Guitar's sets (acoustic archtop, clean electric, nylon) are wired in `js/app.js`; the synth pluck stays the default.
 
 ## Play-along tabs
 

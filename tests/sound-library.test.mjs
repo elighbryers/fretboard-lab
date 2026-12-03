@@ -12,9 +12,10 @@ test('onset skips the silence an MP3 decoder may add', () => {
   assert.equal(L.onset(new Float32Array(100), sr), 0);
 });
 
-test('sound choices: synth first, guitar has no picker, every listed set exists with a licence', () => {
-  assert.equal(L.hasSoundChoice('guitar'), false);
-  for (const inst of ['bass', 'piano', 'drums']) {
+test('sound choices: synth first, every listed set exists with a licence', () => {
+  assert.equal(L.chosenSound('guitar'), 'synth'); // guitar keeps the synth until another sound is picked
+  for (const inst of ['guitar', 'bass', 'piano', 'drums']) {
+    assert.ok(L.hasSoundChoice(inst), `${inst} has a Sound picker`);
     const opts = L.soundOptions(inst);
     assert.equal(opts[0].id, 'synth');
     assert.ok(opts.some(o => o.id === L.chosenSound(inst)), `${inst} default is an option`);
