@@ -234,7 +234,8 @@ fold. The needle now sits beside the controls on short landscape screens.
 - **Run the checks yourself:** Playwright isn't in the repo. I installed it in this session's scratch folder; to run
   `tools/test-all.sh` later, install `playwright@1.49.1` anywhere and set `NODE_PATH` to its `node_modules`.
 - **Local server:** `tools/serve.py` now queues 64 connections instead of 5 (it was dropping connections while a sound
-  set loaded). I restarted the server on port 8000 so it uses this.
+  set loaded). The server already running on port 8000 is still the old one: I wasn't permitted to stop it. It
+  serves the latest files, but restart it (Ctrl-C, then `python3 tools/serve.py 8000`) to get the larger queue.
 - **Raw sample libraries** for this session are in `~/sound-samples/` (Shinyguitar 368 MB zip plus its extracted copy,
   about 1.1 GB together; the FreePats ones are small). Archives are in `~/sound-samples/_downloads/`; you can delete
   that folder to save space. It's only needed to rebuild the sets.
