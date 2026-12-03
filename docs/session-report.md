@@ -9,6 +9,19 @@ Chromium already in `~/Library/Caches/ms-playwright`) in this session's scratch 
 `NODE_PATH=<that>/node_modules sh tools/test-all.sh`. Before any change: 16,190 validator checks, 36 unit tests,
 152 smoke screens, all passing.
 
+## Summary
+
+| Part | Result | Commit |
+|---|---|---|
+| 1. Tuner | Done: Practice → Tuner, cents needle, green within ±5 cents, 5 guitar + 3 bass presets, piano note + cents, hidden on drums, mic only after Start | `5fcd798` |
+| 2. Guitar sounds | Done with **samples**: Acoustic (archtop), Electric clean, Nylon, all CC0, 0.7–0.9 MB each. No CC0 steel-string acoustic exists in the catalogue (see below) | `0788093` |
+| 3. Electric piano and organ | Done: Electric piano (FM) from CC0 samples; Organ and Organ with vibrato synthesized | `68ff412` |
+| 4. Drum extras | Done: "Hands up, feet down" stems (default stays all up); Map my kit for e-drum MIDI notes | `80edb8c` |
+| 5. Privacy page | Done: Progress → Settings → Privacy | `bc54339` |
+| 6. Final checks | Done: all checks green, offline works on all four instruments, old saved progress survives | (this commit) |
+
+Nothing was skipped. Nothing has been pushed.
+
 ---
 
 ## Part 1: Tuner (Practice tab) — done
@@ -178,3 +191,108 @@ played ride, crash and kick. The playhead lit notes in both stem styles. The map
   legal wording. The research file suggests a lawyer-reviewed policy before charging money or adding accounts.
 - Tested: Export from the page downloads `fretboard-lab-progress-<date>.json`, and the Your data link opens Progress
   at that card. Both `?page=privacy` and `?page=data` are in the smoke test for all four instruments.
+
+---
+
+## Part 6: Final checks — done
+
+| Check | How | Result |
+|---|---|---|
+| Lesson validator | `node tools/validate-lessons.mjs` | 16,190 passed, 0 failed |
+| Unit tests | `node --test tests/*.test.mjs` | 47 passed (36 at the start + 11 new) |
+| Every tab, every instrument, phone upright (390 × 844) | `tools/smoke.mjs` | 89 screens, 0 console errors, no sideways scrolling |
+| Same, phone sideways (844 × 390) | `tools/smoke.mjs --landscape` | 89 screens, 0 problems |
+| Offline | See below | All four instruments start and show every screen offline, 0 errors |
+| No saved progress lost | See below | Nothing lost; only the new settings were added |
+
+The smoke test now also covers the tuner, the Privacy page, Your data and Map my kit (89 screens per orientation,
+up from 76).
+
+**Offline test.** The service worker deliberately switches itself off on local addresses, so I served the app over
+HTTPS on a made-up hostname (`fretboard.test`, self-signed certificate, scratch folder only). For each instrument:
+visit every screen online, play the chosen sound (guitar Nylon, bass Growlybass, piano Electric piano, drums Big
+Rusty), go offline, reload, and walk every screen again. All four started offline, no screen was empty, there were
+no console errors, and each chosen sound set loaded offline.
+
+**Saved-progress test.** I checked out the session's starting commit (`805c67c`) in a temporary worktree and used
+*that* version to build a profile: a lesson completed on each instrument, review answers, clean tempos, log entries,
+the bass on 5-string tuning, chosen sounds, metronome settings, favourites and a saved setup. Then I opened the same
+saved data with the new version and used every new feature (tuner preset, guitar Nylon, piano Organ with vibrato,
+drum stems, the kit map screen, the Privacy page). Comparing the saved data before and after: still version 5, all
+four instruments' lessons, items, tempos, log and setups identical. The only differences were the new settings
+(`tuner`, `soundSets.guitar`, `drumStems`, `kitMap`), the piano sound I changed, the Kit tab remembering its view,
+and a "first lesson" badge the app awarded on load. `js/storage.js` wasn't changed this session, so no migration was
+needed.
+
+**Fixed during the final pass:** on a phone held sideways, the tuner's Start button and note readout were below the
+fold. The needle now sits beside the controls on short landscape screens.
+
+---
+
+## Things worth knowing
+
+- **Run the checks yourself:** Playwright isn't in the repo. I installed it in this session's scratch folder; to run
+  `tools/test-all.sh` later, install `playwright@1.49.1` anywhere and set `NODE_PATH` to its `node_modules`.
+- **Local server:** `tools/serve.py` now queues 64 connections instead of 5 (it was dropping connections while a sound
+  set loaded). I restarted the server on port 8000 so it uses this.
+- **Raw sample libraries** for this session are in `~/sound-samples/` (Shinyguitar 368 MB zip plus its extracted copy,
+  about 1.1 GB together; the FreePats ones are small). Archives are in `~/sound-samples/_downloads/`; you can delete
+  that folder to save space. It's only needed to rebuild the sets.
+- **Not done, could be next:** a real steel-string acoustic set if a CC0 one turns up; a contact line on the Privacy
+  page; organ drawbar presets (only one registration today).
+
+---
+
+## Hand-test checklist
+
+Use a real phone and a real instrument where it says so. Start the local server (`python3 tools/serve.py 8000`)
+or use the links I sent.
+
+**Tuner: guitar** (instrument switcher → Guitar, then Practice → Tuner)
+- [ ] Opening the tuner does *not* ask for the microphone; the explanation is shown.
+- [ ] Tap **Start tuner**: the browser asks once; allow it. "Listening. Nothing is recorded." appears.
+- [ ] Play each open string: the right letter and octave show, the needle moves, and it turns green and says
+      "In tune" within ±5 cents.
+- [ ] Detune a string a little: it says "Flat: tune up" / "Sharp: tune down" the right way round.
+- [ ] Change the preset to Drop D, Half-step down, Open G and DADGAD: the string buttons change.
+- [ ] Tap a string button: you hear its note, and that string stays selected until you tap it again.
+- [ ] Leave the screen (or switch apps): the browser's microphone indicator turns off.
+- [ ] Deny the microphone once (or block it): a clear message, and the string buttons still play notes.
+
+**Tuner: bass** (switch to Bass)
+- [ ] The presets are 4-string, 5-string and Drop D. With the bass neck on 5-string tuning, the tuner opens on 5-string.
+- [ ] The low E (and low B on a 5-string) read steadily. Open A shouldn't jump to "G, very sharp".
+- [ ] Reference notes play with the bass sound.
+
+**Tuner: piano and drums**
+- [ ] Piano: no presets, just note + cents.
+- [ ] Drums: there's no Tuner card on Practice.
+
+**New sounds: try each on the phone speaker AND on headphones**
+- [ ] Guitar (Progress → Settings → Sound, or Fretboard → More → Sound): Acoustic (archtop), Electric clean, Nylon
+      (classical). Tap notes and play a chord or two from a lesson. All about as loud as the Synth, no clicks,
+      nothing badly out of tune, high notes still clean.
+- [ ] Piano (Settings or Keyboard → More): Electric piano (FM): bell-like attack and a soft fade, not louder than the
+      grand. Organ: steady while held, no fade. Organ with vibrato: a gentle wobble that comes in after a moment.
+      Play a piece in the play-along with the organ: notes hold for their written length.
+- [ ] Switch each instrument back to its old sound: nothing else changed.
+- [ ] Progress → About lists the new sets with their licences.
+
+**Drum notation**
+- [ ] Kit → Grid and notation: switch **All stems up** / **Hands up, feet down**. In the second, the kick and hi-hat
+      foot point down and everything else up. Play the loop: the playhead lights notes in both styles.
+- [ ] The same choice appears in Progress → Settings → Drums and stays in sync. It's also used by the drum
+      play-along and the reading drill.
+- [ ] Default for a new user: all stems up.
+
+**Map my kit** (needs Chrome or Edge with an e-drum kit; on Safari or iPhone the link is hidden)
+- [ ] Kit tab → "Map my e-drum kit" (or Settings → Drums). Tap Start and hit each drum when it's named; it shows the
+      note and moves on after a moment. Hit both zones of the snare: both notes are kept.
+- [ ] Skip a drum you don't have; Back works.
+- [ ] Save my map, go back to the Kit: each pad lights and plays the right drum. MIDI input got switched on.
+- [ ] Use the standard map: back to General MIDI.
+
+**Privacy page**
+- [ ] Progress → Settings → "Privacy" opens it; ← Progress goes back. It reads clearly on a phone.
+- [ ] "Export my progress" downloads the file. The "Your data" link jumps to the Reset button.
+- [ ] Check you're happy with the wording (and add a contact email if you want one).
